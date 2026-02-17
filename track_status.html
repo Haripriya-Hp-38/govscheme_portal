@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Application Status - GovScheme Portal</title>
+    <meta name="description" content="Track your scheme application status">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">🏛️ GovScheme Portal</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="apply_scheme.html">Apply for Scheme</a></li>
+                    <li><a href="track_status.html" class="active">Track Status</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="#" onclick="NavigationHelper.logout()">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="hero" style="padding: 2rem 0;">
+        <div class="container">
+            <div class="hero-content">
+                <h1 style="font-size: 2.5rem;">Track Your Applications</h1>
+                <p style="font-size: 1.1rem;">Monitor the status of all your scheme applications</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications Section -->
+    <section class="page-content">
+        <div class="container">
+            <!-- Application Statistics -->
+            <div class="profile-stats mb-5">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-applications">-</div>
+                    <div class="stat-label">Total Applications</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="color: var(--warning-color);" id="pending-applications">-</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="color: var(--accent-color);" id="review-applications">-</div>
+                    <div class="stat-label">Under Review</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="color: var(--success-color);" id="approved-applications">-</div>
+                    <div class="stat-label">Approved</div>
+                </div>
+            </div>
+
+            <!-- Applications Table -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Your Applications</h2>
+                </div>
+
+                <div id="applications-container">
+                    <!-- Applications will be loaded dynamically via JavaScript -->
+                    <div class="spinner"></div>
+                </div>
+            </div>
+
+            <!-- Empty State (Hidden by default) -->
+            <div id="no-applications-message" class="card text-center mt-4" style="display: none;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">📄</div>
+                <h3>No Applications Yet</h3>
+                <p class="text-secondary">You haven't applied for any schemes yet. Browse available schemes and apply
+                    now!</p>
+                <a href="apply_scheme.html" class="btn btn-primary mt-3">Browse Schemes</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Status Legend -->
+    <section class="page-content" style="background: var(--bg-tertiary);">
+        <div class="container">
+            <div class="card">
+                <h3 class="mb-3">Application Status Guide</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                    <div>
+                        <span class="status-badge status-pending">Pending</span>
+                        <p class="text-secondary mt-2" style="font-size: 0.9rem;">Your application has been submitted
+                            and is waiting for initial review</p>
+                    </div>
+                    <div>
+                        <span class="status-badge status-under-review">Under Review</span>
+                        <p class="text-secondary mt-2" style="font-size: 0.9rem;">Your application is being reviewed by
+                            the concerned department</p>
+                    </div>
+                    <div>
+                        <span class="status-badge status-approved">Approved</span>
+                        <p class="text-secondary mt-2" style="font-size: 0.9rem;">Congratulations! Your application has
+                            been approved</p>
+                    </div>
+                    <div>
+                        <span class="status-badge status-rejected">Rejected</span>
+                        <p class="text-secondary mt-2" style="font-size: 0.9rem;">Your application was not approved.
+                            Check eligibility criteria</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 GovScheme Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Update statistics when applications are loaded
+        document.addEventListener('DOMContentLoaded', function () {
+            // This will be called after applications are loaded
+            setTimeout(() => {
+                const container = document.getElementById('applications-container');
+                if (container && container.querySelector('table')) {
+                    // Count applications by status
+                    const rows = container.querySelectorAll('tbody tr');
+                    let total = rows.length;
+                    let pending = 0;
+                    let review = 0;
+                    let approved = 0;
+
+                    rows.forEach(row => {
+                        const statusBadge = row.querySelector('.status-badge');
+                        if (statusBadge) {
+                            if (statusBadge.classList.contains('status-pending')) pending++;
+                            if (statusBadge.classList.contains('status-under-review')) review++;
+                            if (statusBadge.classList.contains('status-approved')) approved++;
+                        }
+                    });
+
+                    document.getElementById('total-applications').textContent = total;
+                    document.getElementById('pending-applications').textContent = pending;
+                    document.getElementById('review-applications').textContent = review;
+                    document.getElementById('approved-applications').textContent = approved;
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+
+</html>

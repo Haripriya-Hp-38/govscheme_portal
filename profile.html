@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - GovScheme Portal</title>
+    <meta name="description" content="Manage your profile and account settings">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">🏛️ GovScheme Portal</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="apply_scheme.html">Apply for Scheme</a></li>
+                    <li><a href="track_status.html">Track Status</a></li>
+                    <li><a href="profile.html" class="active">Profile</a></li>
+                    <li><a href="#" onclick="NavigationHelper.logout()">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Profile Header -->
+    <section class="page-content" style="padding-top: 0;">
+        <div class="container">
+            <div class="profile-header fade-in-up">
+                <div class="profile-avatar" id="profile-avatar">U</div>
+                <h1 id="profile-name">User Name</h1>
+                <p id="profile-age">Age: 25 years</p>
+            </div>
+
+            <!-- Profile Statistics -->
+            <div class="profile-stats mb-5">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-applications">0</div>
+                    <div class="stat-label">Total Applications</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="color: var(--success-color);" id="stat-approved">0</div>
+                    <div class="stat-label">Approved</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="color: var(--warning-color);" id="stat-pending">0</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+            </div>
+
+            <!-- Profile Form -->
+            <div class="card fade-in-up" style="animation-delay: 0.2s;">
+                <div class="card-header">
+                    <h2 class="card-title">Profile Information</h2>
+                </div>
+
+                <form id="profile-form">
+                    <div class="form-group">
+                        <label for="full_name" class="form-label">Full Name</label>
+                        <input type="text" id="full_name" name="full_name" class="form-input"
+                            placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-input"
+                            placeholder="your.email@example.com" disabled
+                            style="background: var(--bg-tertiary); cursor: not-allowed;">
+                        <small class="text-secondary">Email cannot be changed</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" class="form-input"
+                            placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dob" class="form-label">Date of Birth</label>
+                        <input type="date" id="dob" name="dob" class="form-input" disabled
+                            style="background: var(--bg-tertiary); cursor: not-allowed;">
+                        <small class="text-secondary">Date of birth cannot be changed. Current age is calculated
+                            automatically.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender" class="form-label">Gender</label>
+                        <select id="gender" name="gender" class="form-select" disabled
+                            style="background: var(--bg-tertiary); cursor: not-allowed;">
+                            <option value="">Select your gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <small class="text-secondary">Gender cannot be changed</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address" class="form-label">Address</label>
+                        <textarea id="address" name="address" class="form-textarea"
+                            placeholder="Enter your complete address" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">Update Profile</button>
+                </form>
+            </div>
+
+            <!-- Account Information -->
+            <div class="card mt-4 fade-in-up" style="animation-delay: 0.3s;">
+                <h3 class="mb-3">Account Information</h3>
+                <div class="alert alert-info">
+                    <strong>🔔 WhatsApp Notifications:</strong> You will receive WhatsApp notifications when:
+                    <ul style="margin: 0.5rem 0 0 1.5rem;">
+                        <li>You become eligible for new schemes based on your age</li>
+                        <li>Your application status is updated</li>
+                        <li>New schemes matching your profile are added</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Change Password Section -->
+            <div class="card mt-4 fade-in-up" style="animation-delay: 0.4s;">
+                <h3 class="mb-3">Security</h3>
+                <p class="text-secondary mb-3">To change your password, please contact support or use the password reset
+                    feature.</p>
+                <button class="btn btn-secondary" disabled>Change Password (Coming Soon)</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 GovScheme Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Load user statistics
+        document.addEventListener('DOMContentLoaded', async function () {
+            const user = UserSession.getUser();
+            if (user && user.statistics) {
+                document.getElementById('stat-applications').textContent = user.statistics.total_applications || 0;
+                document.getElementById('stat-approved').textContent = user.statistics.approved_applications || 0;
+                document.getElementById('stat-pending').textContent = user.statistics.pending_applications || 0;
+            }
+        });
+    </script>
+</body>
+
+</html>

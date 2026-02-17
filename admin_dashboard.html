@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - GovScheme Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --sidebar-width: 280px;
+        }
+
+        body {
+            background: var(--primary-gradient);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 95vh;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            left: 20px;
+            top: 2.5vh;
+            z-index: 1000;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .sidebar-header {
+            padding: var(--spacing-xl);
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar-logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sidebar-menu {
+            padding: var(--spacing-lg) 0;
+            flex-grow: 1;
+        }
+
+        .menu-item {
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            margin: 5px 15px;
+        }
+
+        .menu-item:hover,
+        .menu-item.active {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        /* Main Content Wrapper */
+        .main-wrapper {
+            margin-left: calc(var(--sidebar-width) + 50px);
+            padding: 40px 40px 40px 0;
+            min-height: 100vh;
+        }
+
+        /* Top Nav Bar */
+        .top-bar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--glass-border);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Glass Content Cards */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Table Styling for Glass Theme */
+        .table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 20px;
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .table th {
+            background: #f8faff;
+            color: var(--text-secondary);
+            font-weight: 700;
+            padding: 18px 25px;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .table td {
+            padding: 18px 25px;
+            border-bottom: 1px solid #f0f0f0;
+            background: white;
+        }
+
+        .table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Badges */
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Premium Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">🏛️ GovAdmin</div>
+            <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 5px;">Management Console</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <div class="menu-item active" onclick="AdminDashboard.switchTab('users')" id="menu-users">
+                <span>👥</span> Citizens
+            </div>
+            <div class="menu-item" onclick="AdminDashboard.switchTab('schemes')" id="menu-schemes">
+                <span>📋</span> Schemes
+            </div>
+            <div class="menu-item" onclick="AdminDashboard.switchTab('applications')" id="menu-applications">
+                <span>📄</span> Applications
+            </div>
+            <div class="menu-item" onclick="AdminDashboard.switchTab('tools')" id="menu-tools">
+                <span>🔧</span> Settings
+            </div>
+        </nav>
+
+        <div style="padding: 20px;">
+            <button class="btn btn-secondary btn-full py-3" onclick="AdminAuth.logout()"
+                style="border-radius: 12px; border: 1px solid #ddd;">
+                🚪 Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-wrapper">
+        <!-- Top Nav -->
+        <header class="top-bar">
+            <div>
+                <h2 style="margin: 0; font-size: 1.25rem; font-weight: 700;">System Dashboard</h2>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div class="search-box" style="margin: 0; width: 300px; background: white;">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Global search...">
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="text-align: right;">
+                        <span style="display: block; font-weight: 700; font-size: 0.9rem;">Admin User</span>
+                        <span style="font-size: 0.75rem; color: var(--text-secondary);">Super Admin</span>
+                    </div>
+                    <div
+                        style="width: 45px; height: 45px; background: var(--primary-gradient); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                        A</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid fade-in">
+            <div class="stat-card">
+                <div class="stat-icon bg-blue">👤</div>
+                <div>
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--text-secondary);">Total Users</h4>
+                    <h2 id="total-users" style="margin: 0; font-size: 1.5rem;">-</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon bg-cyan">📜</div>
+                <div>
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--text-secondary);">Live Schemes</h4>
+                    <h2 id="total-schemes" style="margin: 0; font-size: 1.5rem;">-</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon bg-green">✅</div>
+                <div>
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--text-secondary);">Applications</h4>
+                    <h2 id="total-applications" style="margin: 0; font-size: 1.5rem;">-</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon bg-orange">⏳</div>
+                <div>
+                    <h4 style="margin: 0; font-size: 0.85rem; color: var(--text-secondary);">Pending</h4>
+                    <h2 id="pending-applications" style="margin: 0; font-size: 1.5rem;">-</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Content -->
+        <div class="glass-card fade-in">
+            <div id="users-tab" class="tab-panel active">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="margin: 0;">Registered Citizens</h3>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="user-search" class="form-input" style="width: 250px;"
+                            placeholder="Search people..." onkeyup="AdminDashboard.filterUsers()">
+                        <select id="user-status-filter" class="form-select" onchange="AdminDashboard.filterUsers()"
+                            style="width: auto;">
+                            <option value="all">Status: All</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-responsive" id="admin-users-container">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+
+            <div id="schemes-tab" class="tab-panel">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="margin: 0;">Scheme Management</h3>
+                    <button class="btn btn-primary" onclick="AdminDashboard.showAddScheme()">+ Create New</button>
+                </div>
+                <div class="table-responsive" id="admin-schemes-container">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+
+            <div id="applications-tab" class="tab-panel">
+                <h3 style="margin-bottom: 20px;">Review Applications</h3>
+                <div class="table-responsive" id="admin-applications-container">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+
+            <div id="tools-tab" class="tab-panel">
+                <h3 style="margin-bottom: 20px;">Administrative Tools</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                    <div style="background: #f8f9fa; padding: 25px; border-radius: 15px;">
+                        <h4>System Sync</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 20px;">Update local schemes from
+                            government sources.</p>
+                        <button class="btn btn-primary btn-full py-3" onclick="AdminDashboard.fetchSchemes()">Run Cloud
+                            Sync</button>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 25px; border-radius: 15px;">
+                        <h4>Notifications</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 20px;">Broadcast updates to all eligible
+                            users.</p>
+                        <button class="btn btn-success btn-full py-3" onclick="AdminDashboard.sendNotifications()"
+                            style="background: #10B981;">Send WhatsApp Alerts</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="alert-container" style="position: fixed; top: 30px; right: 30px; z-index: 2000; width: 350px;"></div>
+
+    <script src="js/script.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

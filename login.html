@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - GovScheme Portal</title>
+    <meta name="description" content="Login to your GovScheme Portal account">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">🏛️ GovScheme Portal</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="login.html" class="active">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login Form -->
+    <section class="page-content">
+        <div class="container">
+            <div class="auth-container">
+                <div class="card fade-in-up">
+                    <div class="card-header">
+                        <h1 class="card-title text-center">Welcome Back!</h1>
+                        <p class="text-center text-secondary">Login to access your account and schemes</p>
+                    </div>
+
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-input"
+                                placeholder="your.email@example.com" required autocomplete="email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" id="password" name="password" class="form-input"
+                                placeholder="Enter your password" required autocomplete="current-password">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">Login</button>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <p class="text-secondary">Don't have an account? <a href="register.html">Register here</a></p>
+                    </div>
+                </div>
+
+                <!-- Demo Credentials Info -->
+                <div class="card mt-4 fade-in-up"
+                    style="animation-delay: 0.2s; background: rgba(79, 70, 229, 0.05); border-left: 4px solid var(--primary-color);">
+                    <h4 style="margin-bottom: 1rem;">📝 For Testing/Demo:</h4>
+                    <p class="text-secondary" style="margin-bottom: 0.5rem;">
+                        <strong>Note:</strong> This application uses Python scripts for backend processing.
+                    </p>
+                    <p class="text-secondary" style="margin-bottom: 0.5rem;">
+                        To use the application:
+                    </p>
+                    <ol style="margin-left: 1.5rem; color: var(--text-secondary);">
+                        <li>First, set up the MySQL database using the provided SQL file</li>
+                        <li>Configure your database credentials in <code>db_config.py</code></li>
+                        <li>Register a new account or use an existing one from the database</li>
+                        <li>Login with your credentials</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 GovScheme Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
